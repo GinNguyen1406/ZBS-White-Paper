@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZBS White Paper — Content Framework Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #021C48;
+    --royal: #1A30A0;
+    --blue: #0068FF;
+    --cyan: #37DEE7;
+    --cyan-light: rgba(55, 222, 231, 0.12);
+    --cyan-mid: rgba(55, 222, 231, 0.25);
+    --blue-light: rgba(0, 104, 255, 0.1);
+    --navy-mid: rgba(2, 28, 72, 0.06);
+    --white: #ffffff;
+    --off-white: #F4F6FB;
+    --text-muted: #6B7A99;
+    --text-dark: #0D1F42;
+    --border: rgba(2, 28, 72, 0.1);
+    --border-hover: rgba(0, 104, 255, 0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'SVN-Gilroy', 'Gilroy', 'Nunito', 'Poppins', sans-serif;
+    background: #F0F3FA;
+    color: var(--text-dark);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 60px 48px 52px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -60px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(55,222,231,0.13) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,104,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(55,222,231,0.15);
+    border: 1px solid rgba(55,222,231,0.35);
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .hero-tag svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.18;
+    max-width: 760px;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--cyan); }
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    max-width: 580px;
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hero-stat-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+  .hero-stat-num span { color: var(--cyan); }
+  .hero-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.04em;
+    font-weight: 500;
+  }
+  .hero-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.15);
+    align-self: center;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 1060px; margin: 0 auto; padding: 48px 32px 80px; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    margin-top: 48px;
+  }
+  .section-label:first-child { margin-top: 0; }
+  .section-label-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-label-text {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ── OVERVIEW STRIP ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .overview-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .overview-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+  .overview-icon svg { width: 18px; height: 18px; }
+  .ov-blue { background: var(--blue-light); color: var(--blue); }
+  .ov-cyan { background: var(--cyan-light); color: #0ABBC4; }
+  .ov-navy { background: rgba(26,48,160,0.1); color: var(--royal); }
+  .ov-green { background: rgba(16,185,129,0.1); color: #059669; }
+  .overview-num {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1;
+  }
+  .overview-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ── CHAPTER CARDS ── */
+  .chapters { display: flex; flex-direction: column; gap: 16px; }
+
+  .chapter {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .chapter:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 4px 24px rgba(0,104,255,0.08);
+  }
+
+  .chapter-header {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .chapter-num-col {
+    width: 72px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+    padding: 20px 0;
+  }
+  .chapter-num-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  .chapter-num {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .chapter-divider-v {
+    width: 1px;
+    background: rgba(255,255,255,0.25);
+    margin: 16px 0;
+  }
+
+  .chapter-main {
+    flex: 1;
+    padding: 20px 24px;
+  }
+
+  .chapter-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chapter-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .badge-new {
+    background: rgba(55,222,231,0.15);
+    color: #0A9EA7;
+    border: 1px solid rgba(55,222,231,0.35);
+  }
+  .badge-enhanced {
+    background: rgba(0,104,255,0.1);
+    color: var(--blue);
+    border: 1px solid rgba(0,104,255,0.25);
+  }
+  .badge-existing {
+    background: rgba(2,28,72,0.06);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .badge-highlight {
+    background: rgba(245,158,11,0.12);
+    color: #B45309;
+    border: 1px solid rgba(245,158,11,0.3);
+  }
+
+  /* ── PRIORITY BADGES ── */
+  .priority-must {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(220, 38, 38, 0.1);
+    color: #B91C1C;
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .priority-recommended {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(245, 158, 11, 0.12);
+    color: #92400E;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .priority-optional {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(107, 122, 153, 0.1);
+    color: #4B5563;
+    border: 1px solid rgba(107, 122, 153, 0.25);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .priority-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-must { background: #DC2626; }
+  .dot-rec  { background: #D97706; }
+  .dot-opt  { background: #9CA3AF; }
+
+  /* ── PRIORITY NOTE ── */
+  .priority-note {
+    margin-top: 10px;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    border-left: 3px solid transparent;
+  }
+  .pn-must {
+    background: rgba(220, 38, 38, 0.05);
+    border-left-color: #DC2626;
+    color: #7F1D1D;
+  }
+  .pn-rec {
+    background: rgba(245, 158, 11, 0.07);
+    border-left-color: #D97706;
+    color: #78350F;
+  }
+  .pn-opt {
+    background: rgba(107, 122, 153, 0.07);
+    border-left-color: #9CA3AF;
+    color: #374151;
+  }
+
+  /* ── PRIORITY LEGEND ── */
+  .priority-legend {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    font-size: 12px;
+  }
+  .legend-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .page-count {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .page-count span {
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .chapter-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .chapter-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 16px;
+  }
+
+  .chapter-subs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .sub-pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: var(--off-white);
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  /* COLOR VARIANTS PER CHAPTER */
+  .ch-1 .chapter-num-col { background: linear-gradient(160deg, #021C48 0%, #1A30A0 100%); color: #fff; }
+  .ch-2 .chapter-num-col { background: linear-gradient(160deg, #1A30A0 0%, #0068FF 100%); color: #fff; }
+  .ch-3 .chapter-num-col { background: linear-gradient(160deg, #0068FF 0%, #17C5CE 100%); color: #fff; }
+  .ch-4 .chapter-num-col { background: linear-gradient(160deg, #021C48 0%, #0068FF 100%); color: #fff; }
+  .ch-5 .chapter-num-col { background: linear-gradient(160deg, #37DEE7 0%, #0068FF 100%); color: #fff; }
+  .ch-6 .chapter-num-col { background: linear-gradient(160deg, #1A30A0 0%, #37DEE7 100%); color: #fff; }
+  .ch-7 .chapter-num-col { background: linear-gradient(160deg, #0D47A1 0%, #021C48 100%); color: #fff; }
+  .ch-8 .chapter-num-col { background: linear-gradient(160deg, #0068FF 0%, #021C48 100%); color: #fff; }
+  .ch-9 .chapter-num-col { background: linear-gradient(160deg, #021C48 0%, #37DEE7 100%); color: #fff; }
+  .ch-a .chapter-num-col { background: #F0F3FA; color: var(--text-muted); }
+
+  /* ── DATA SOURCE TAG ── */
+  .data-source {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--off-white);
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .data-source svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .ds-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── RESEARCH CALLOUT ── */
+  .callout {
+    background: linear-gradient(135deg, var(--navy) 0%, #1A30A0 100%);
+    border-radius: 18px;
+    padding: 32px 36px;
+    margin-top: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .callout::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -20px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(55,222,231,0.18) 0%, transparent 70%);
+  }
+  .callout-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(55,222,231,0.18);
+    border: 1px solid rgba(55,222,231,0.35);
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+  .callout h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .callout p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 24px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+  .callout-modules {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .callout-module {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .callout-module-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .callout-module-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .callout-module-desc {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-top: 40px;
+  }
+  .timeline-step {
+    padding: 24px 20px;
+    position: relative;
+  }
+  .timeline-step:not(:last-child) {
+    border-right: 1px solid var(--border);
+  }
+  .timeline-step-period {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+  .timeline-step-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .timeline-step ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .timeline-step li {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    padding-left: 12px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .timeline-step li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--cyan);
+  }
+  .timeline-header {
+    background: var(--navy);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    grid-column: 1 / -1;
+    border-bottom: none;
+  }
+  .timeline-header-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .timeline-dot {
+    width: 8px; height: 8px;
+    background: var(--cyan);
+    border-radius: 50%;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .footer-logo {
+    width: 32px; height: 32px;
+    background: var(--blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .footer-logo svg { width: 20px; height: 20px; }
+  .footer-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+  }
+  .footer-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  /* ── APPENDIX ── */
+  .appendix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .appendix-item {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .appendix-icon {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    background: var(--blue-light);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .appendix-icon svg { width: 14px; height: 14px; }
+  .appendix-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+  .appendix-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { padding: 40px 24px 36px; }
+    .hero h1 { font-size: 26px; }
+    .page { padding: 32px 16px 60px; }
+    .overview-grid { grid-template-columns: repeat(2, 1fr); }
+    .callout-modules { grid-template-columns: 1fr; }
+    .timeline-row { grid-template-columns: 1fr; }
+    .timeline-step:not(:last-child) { border-right: none; border-bottom: 1px solid var(--border); }
+    .appendix-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+    ZBS White Paper — Content Framework
+  </div>
+  <h1>Vietnam Business Messaging<br>Report <span>2025–2026</span></h1>
+  <p class="hero-sub">The Definitive Guide to Effective Customer Communication — High-Level Structure Review</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">9<span>+</span></div>
+      <div class="hero-stat-label">Main Chapters</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">60<span>–80</span></div>
+      <div class="hero-stat-label">Estimated Pages</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">7</div>
+      <div class="hero-stat-label">Industry Playbooks</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3<span>+</span></div>
+      <div class="hero-stat-label">Research Streams</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num"><span>EN</span>+<span>VI</span></div>
+      <div class="hero-stat-label">Language Versions</div>
+    </div>
+  </div>
+</section>
+
+<main class="page">
+
+  <!-- OVERVIEW -->
+  <div class="section-label">
+    <span class="section-label-text">Document Overview</span>
+    <div class="section-label-line"></div>
+  </div>
+
+  <div class="overview-grid">
+    <div class="overview-card">
+      <div class="overview-icon ov-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="overview-num">Dual</div>
+      <div class="overview-desc">Sided — Consumer & Business perspective</div>
+    </div>
+    <div class="overview-card">
+      <div class="overview-icon ov-cyan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+      </div>
+      <div class="overview-num">~Q4</div>
+      <div class="overview-desc">Target launch: Q4/2025</div>
+    </div>
+    <div class="overview-card">
+      <div class="overview-icon ov-navy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <div class="overview-num">5+</div>
+      <div class="overview-desc">In-depth case studies from ZBS clients</div>
+    </div>
+    <div class="overview-card">
+      <div class="overview-icon ov-green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+      </div>
+      <div class="overview-num">ROI</div>
+      <div class="overview-desc">First-ever business benchmark data in VN</div>
+    </div>
+  </div>
+
+  <!-- CHAPTERS -->
+  <div class="section-label">
+    <span class="section-label-text">Content Structure — 9 Chapters + Priority Tier</span>
+    <div class="section-label-line"></div>
+  </div>
+
+  <div class="priority-legend">
+    <span class="legend-label">Priority:</span>
+    <span class="legend-item"><span class="priority-dot dot-must"></span><span style="color:#B91C1C">Must Have</span> — Không có không publish</span>
+    <span style="color:var(--border);font-size:16px;">|</span>
+    <span class="legend-item"><span class="priority-dot dot-rec"></span><span style="color:#92400E">Strongly Recommended</span> — Tăng giá trị đáng kể, nên có</span>
+    <span style="color:var(--border);font-size:16px;">|</span>
+    <span class="legend-item"><span class="priority-dot dot-opt"></span><span style="color:#4B5563">Optional</span> — Nice to have, có thể rút gọn hoặc merge</span>
+  </div>
+
+  <div class="chapters">
+
+    <!-- CH 1 -->
+    <div class="chapter ch-1">
+      <div class="chapter-header">
+        <div class="chapter-num-col">
+          <span class="chapter-num-label">Part</span>
+          <span class="chapter-num">01</span>
+        </div>
+        <div class="chapter-divider-v"></div>
+        <div class="chapter-main">
+          <div class="chapter-meta">
+            <span class="priority-must"><span class="priority-dot dot-must"></span>Must Have</span>
+            <span class="chapter-badge badge-existing">Synthesized</span>
+            <span class="page-count"><span>4–5</span> pages</span>
+          </div>
+          <div class="chapter-title">Executive Summary</div>
+          <div class="chapter-desc">Bức tranh toàn cảnh dành cho C-level và người đọc bận — toàn bộ key findings trong một trang có thể chia sẻ độc lập. Đây là phần được đọc nhiều nhất và cũng là tài liệu standalone gửi media.</div>
+          <div class="priority-note pn-must">Bất kỳ White Paper nào cũng cần Executive Summary. Đây là phần duy nhất được đảm bảo 100% người nhận sẽ đọc — đồng thời là tài liệu standalone để gửi media và C-level mà không cần gửi toàn bộ báo cáo.</div>
+          <div class="chapter-subs">
+            <span class="sub-pill">10 Key Findings</span>
+            <span class="sub-pill">Market Opportunity Snapshot</span>
+            <span class="sub-pill">ZBS Positioning</span>
+            <span class="sub-pill">Strategic Recommendations TL;DR</span>
+          </div>
+        </div>
+      </div>
+      <div class="data-source">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        Tổng hợp từ toàn bộ chapters — viết sau cùng
+      </div>
+    </div>
+
+    <!-- CH 2 -->
+    <div class="chapter ch-2">
+      <div class="chapter-header">
+        <div class="chapter-num-col">
+          <span class="chapter-num-label">Part</span>
+          <span class="chapter-num">02</span>
+        </div>
+        <div class="chapter-divider-v"></div>
+        <div class="chapter-main">
+          <div class="chapter-meta">
+            <span class="priority-must"><span class="priority-dot dot-must"></span>Must Have</span>
+            <span class="chapter-badge badge-new">★ New Research</span>
+            <span class="chapter-badge badge-highlight">From Research Firm</span>
+            <span class="page-count"><span>12–15</span> pages</span>
+          </div>
+          <div class="chapter-title">Vietnam Business Messaging Landscape 2025–2026</div>
+          <div class="chapter-desc">Phần lớn nhất và mang tính "độc quyền" nhất của báo cáo. Toàn cảnh thị trường từ market size, competitive map, đến regulatory environment — dữ liệu chưa từng được tổng hợp đầy đủ tại Việt Nam.</div>
+          <div class="priority-note pn-must">Đây là "lý do tồn tại" của toàn bộ White Paper. Nếu không có market landscape data mới, báo cáo chỉ là tổng hợp lại những gì đã công bố — không đủ lý do để gated download hay tạo earned media. Là phần cần invest ngân sách research cao nhất.</div>
+          <div class="chapter-subs">
+            <span class="sub-pill">2.1 Market Overview & Size</span>
+            <span class="sub-pill">2.2 Platform Competitive Map</span>
+            <span class="sub-pill">2.3 Consumer Behavior Evolution</span>
+            <span class="sub-pill">2.4 Regulatory & Compliance</span>
+            <span class="sub-pill">2.5 SEA Regional Benchmarking</span>
+          </div>
+        </div>
+      </div>
+      <div class="data-source">
+        <div class="ds-dot" style="background:#F59E0B;"></div>
+        Data source: Commissioned market research firm (desk research + expert interviews)
+      </div>
+    </div>
+
+    <!-- CH 3 -->
+    <div class="chapter ch-3">
+      <div class="chapter-header">
+        <div class="chapter-num-col">
+          <span class="chapter-num-label">Part</span>
+          <span class="chapter-num">03</span>
+        </div>
+        <div class="chapter-divider-v"></div>
+        <div class="chapter-main">
+          <div class="chapter-meta">
+            <span class="priority-must"><span class="priority-dot dot-must"></span>Must Have</span>
+            <span class="chapter-badge badge-enhanced">Enhanced</span>
+            <span class="page-count"><span>10–12</span> pages</span>
+          </div>
+          <div class="chapter-title">The Consumer Side — User Insights & Platform Preferences</div>
+          <div class="chapter-desc">Phần nâng cấp từ 3 báo cáo hiện có (Q1/2024, Q3/2024, Q4/2025), được làm sâu hơn với trend analysis và segmentation chi tiết. Đây là nền tảng evidence cho các khuyến nghị phía sau.</div>
+          <div class="priority-note pn-must">Data đã có sẵn, chi phí bổ sung thấp — nhưng là backbone evidence cho toàn bộ White Paper. Không thể xuất bản mà thiếu phần này vì đây là dữ liệu thực chứng minh ZBS đang dẫn đầu về satisfaction. Cần trend analysis (2024→2025) để tạo narrative thuyết phục hơn 3 báo cáo trước.</div>
+          <div class="chapter-subs">
+            <span class="sub-pill">3.1 Platform Consideration Trend 2024–2025</span>
+            <span class="sub-pill">3.2 Satisfaction Drivers & Detractors</span>
+            <span class="sub-pill">3.3 Notification Type Performance</span>
+            <span class="sub-pill">3.4 Demographic Segmentation</span>
+            <span class="sub-pill">3.5 Industry Demand Map</span>
+            <span class="sub-pill">3.6 Optimal Messaging Parameters</span>
+          </div>
+        </div>
+      </div>
+      <div class="data-source">
+        <div class="ds-dot" style="background:#37DEE7;"></div>
+        Data source: Adtima AAP Q4/2025 (N=1,082) + Intage Vietnam Q3/2024 (N=1,000) + ZBS Q1/2024 (N=1,018)
+      </div>
+    </div>
+
+    <!-- CH 4 -->
+    <div class="chapter ch-4">
+      <div class="chapter-header">
+        <div class="chapter-num-col">
+          <span class="chapter-num-label">Part</span>
+          <span class="chapter-num">04</span>
+        </div>
+        <div class="chapter-divider-v"></div>
+        <div class="chapter-main">
+          <div class="chapter-meta">
+            <span class="priority-must"><span class="priority-dot dot-must"></span>Must Have</span>
+            <span class="chapter-badge badge-new">★ New Research</span>
+            <span class="chapter-badge badge-highlight">Key Differentiator</span>
+            <span class="page-count"><span>10–12</span> pages</span>
+          </div>
+          <div class="chapter-title">The Business Side — Enterprise Adoption, ROI & Benchmarks</div>
+          <div class="chapter-desc">Phần chưa có báo cáo nào tại Việt Nam thực hiện. Góc nhìn từ phía doanh nghiệp — marketer, CRM manager — về adoption, pain points, và đặc biệt là ROI benchmarks thực từ Business Messaging campaigns.</div>
+          <div class="priority-note pn-must">Đây là phần tạo ra sự khác biệt lớn nhất so với 3 báo cáo trước. ROI benchmarks (open rate, CTR, conversion, cost per notification theo ngành) là số liệu exclusive — chưa có nguồn nào tại VN công bố. Nếu không có phần này, White Paper không đủ sức là thought leadership content, chỉ là báo cáo survey thông thường.</div>
+          <div class="chapter-subs">
+            <span class="sub-pill">4.1 Business Adoption Landscape</span>
+            <span class="sub-pill">4.2 Use Cases & Objectives</span>
+            <span class="sub-pill">4.3 ROI & Performance Benchmarks ★</span>
+            <span class="sub-pill">4.4 Pain Points & Challenges</span>
+            <span class="sub-pill">4.5 Tech Stack & Integration Maturity</span>
+            <span class="sub-pill">4.6 Budget & Decision-Making</span>
+          </div>
+        </div>
+      </div>
+      <div class="data-source">
+        <div class="ds-dot" style="background:#F59E0B;"></div>
+        Data source: Commissioned B2B survey (N=300–500 businesses) + In-depth interviews (10–15 Enterprise)
+      </div>
+    </div>
+
+    <!-- CH 5 -->
+    <div class="chapter ch-5">
+      <div class="chapter-header">
+        <div class="chapter-num-col">
+          <span class="chapter-num-label">Part</span>
+          <span class="chapter-num">05</span>
+        </div>
+        <div class="chapter-divider-v"></div>
+        <div class="chapter-main">
+          <div class="chapter-meta">
+            <span class="priority-must"><span class="priority-dot dot-must"></span>Must Have</span>
+            <span class="chapter-badge badge-enhanced">ZBS Platform</span>
+            <span class="page-count"><span>8–10</span> pages</span>
+          </div>
+          <div class="chapter-title">Zalo Business Solutions — Platform Spotlight & Case Studies</div>
+          <div class="chapter-desc">Phần "ZBS nói về mình" — data-driven, khách quan, không marketing. Showcase ZBS platform performance với numbers thực, và 3–5 case studies theo ngành với cấu trúc Challenge → Solution → Results.</div>
+          <div class="priority-note pn-must">Đây là ZBS White Paper — phần showcase bản thân là bắt buộc. Case studies đóng vai trò proof point cho Sales team và là lý do business muốn liên hệ sau khi đọc. Cần cân bằng giữa "credible & objective" và "clearly ZBS-backed" — không được viết như brochure nhưng cũng phải đủ persuasive.</div>
+          <div class="chapter-subs">
+            <span class="sub-pill">5.1 Zalo Ecosystem Overview</span>
+            <span class="sub-pill">5.2 ZBS Template Message Performance</span>
+            <span class="sub-pill">5.3 Competitive Differentiation</span>
+            <span class="sub-pill">5.4 Case Studies (Finance · Retail · Healthcare · Logistics · Education)</span>
+            <span class="sub-pill">5.5 ZBS Roadmap Preview</span>
+          </div>
+        </div>
+      </div>
+      <div class="data-source">
+        <div class="ds-dot" style="background:#0068FF;"></div>
+        Data source: ZBS internal platform data + Client case studies (Sales team) + Product team inputs
+      </div>
+    </div>
+
+    <!-- CH 6 -->
+    <div class="chapter ch-6">
+      <div class="chapter-header">
+        <div class="chapter-num-col">
+          <span class="chapter-num-label">Part</span>
+          <span class="chapter-num">06</span>
+        </div>
+        <div class="chapter-divider-v"></div>
+        <div class="chapter-main">
+          <div class="chapter-meta">
+            <span class="priority-optional"><span class="priority-dot dot-opt"></span>Optional</span>
+            <span class="chapter-badge badge-new">★ New</span>
+            <span class="page-count"><span>6–8</span> pages → <span style="color:#D97706">rút còn 3–4</span></span>
+          </div>
+          <div class="chapter-title">Technology & Innovation in Business Messaging</div>
+          <div class="chapter-desc">Forward-looking chapter về công nghệ đang reshape Business Messaging. Từ AI/automation đến omnichannel integration và measurement maturity — cung cấp roadmap công nghệ cho doanh nghiệp.</div>
+          <div class="priority-note pn-opt">Nội dung thú vị và có giá trị nhưng không phải lý do chính business đọc White Paper này. Các insights về AI, personalization maturity có thể được lồng ghép vào Part 08 (Strategic Framework) thay vì chapter riêng. Nếu giữ, nên rút xuống 3–4 trang và focus vào những gì thực sự actionable với doanh nghiệp VN hiện tại — không cần đề cập RCS hay các công nghệ còn xa.</div>
+          <div class="chapter-subs">
+            <span class="sub-pill">6.1 AI & Automation in Messaging</span>
+            <span class="sub-pill">6.2 Personalization Maturity Model (4 Levels)</span>
+            <span class="sub-pill">6.3 Rich Media & Interactive Messaging</span>
+            <span class="sub-pill">6.4 Omnichannel Integration Framework</span>
+            <span class="sub-pill">6.5 Analytics & Measurement</span>
+          </div>
+        </div>
+      </div>
+      <div class="data-source">
+        <div class="ds-dot" style="background:#37DEE7;"></div>
+        Data source: Desk research + Expert interviews + ZBS Product team
+      </div>
+    </div>
+
+    <!-- CH 7 -->
+    <div class="chapter ch-7">
+      <div class="chapter-header">
+        <div class="chapter-num-col">
+          <span class="chapter-num-label">Part</span>
+          <span class="chapter-num">07</span>
+        </div>
+        <div class="chapter-divider-v"></div>
+        <div class="chapter-main">
+          <div class="chapter-meta">
+            <span class="priority-recommended"><span class="priority-dot dot-rec"></span>Strongly Recommended</span>
+            <span class="chapter-badge badge-new">★ New</span>
+            <span class="page-count">7 ngành → <span style="color:#D97706">ưu tiên 4 ngành V1</span></span>
+          </div>
+          <div class="chapter-title">Industry Playbooks — 7 Verticals</div>
+          <div class="chapter-desc">Biến insights thành hành động cụ thể cho từng ngành. Mỗi playbook: top use cases, best practices, KPIs recommended, và messaging parameters tối ưu riêng. Đây là phần doanh nghiệp giữ lại lâu nhất.</div>
+          <div class="priority-note pn-rec">Đây là phần tăng giá trị thực tiễn nhất — lý do business lưu lại và share White Paper nội bộ. Tuy nhiên không cần đủ 7 ngành cho V1. Đề xuất: ưu tiên 4 ngành cốt lõi của ZBS (Finance &amp; Banking, Retail &amp; E-commerce, Logistics &amp; Delivery, Healthcare) — đây là nhóm có data phong phú nhất và conversion cao nhất. Các ngành còn lại (Education, Real Estate, Travel) có thể bổ sung ở V2 hoặc xuất bản riêng dạng "Industry Spotlight" sau.</div>
+          <div class="chapter-subs">
+            <span class="sub-pill">Finance & Banking</span>
+            <span class="sub-pill">Retail & E-commerce</span>
+            <span class="sub-pill">Healthcare & Pharma</span>
+            <span class="sub-pill">Logistics & Delivery</span>
+            <span class="sub-pill">Education</span>
+            <span class="sub-pill">Real Estate</span>
+            <span class="sub-pill">Travel & Tourism</span>
+          </div>
+        </div>
+      </div>
+      <div class="data-source">
+        <div class="ds-dot" style="background:#1A30A0;"></div>
+        Data source: Cross-analysis từ Ch.3 + Ch.4 + Case studies + Industry expert interviews
+      </div>
+    </div>
+
+    <!-- CH 8 -->
+    <div class="chapter ch-8">
+      <div class="chapter-header">
+        <div class="chapter-num-col">
+          <span class="chapter-num-label">Part</span>
+          <span class="chapter-num">08</span>
+        </div>
+        <div class="chapter-divider-v"></div>
+        <div class="chapter-main">
+          <div class="chapter-meta">
+            <span class="priority-must"><span class="priority-dot dot-must"></span>Must Have</span>
+            <span class="chapter-badge badge-enhanced">Strategic</span>
+            <span class="page-count"><span>6–8</span> pages</span>
+          </div>
+          <div class="chapter-title">Strategic Framework & Recommendations</div>
+          <div class="chapter-desc">Framework thực hành cho doanh nghiệp — từ self-assessment maturity model đến implementation roadmap 30-60-90 ngày. Đây là "call-to-action" chương trình trọng tâm của toàn bộ White Paper.</div>
+          <div class="priority-note pn-must">Đây là "lý do để hành động" — biến toàn bộ data trong White Paper thành bước đi cụ thể. Thiếu phần này, White Paper chỉ là báo cáo số liệu thuần tuý, không tạo ra business intent. Maturity model + 30-60-90 day roadmap cũng là natural entry point để business liên hệ ZBS tư vấn triển khai.</div>
+          <div class="chapter-subs">
+            <span class="sub-pill">8.1 Messaging Maturity Model (4 Levels)</span>
+            <span class="sub-pill">8.2 30-60-90 Day Roadmap</span>
+            <span class="sub-pill">8.3 Do & Don't Best Practices</span>
+            <span class="sub-pill">8.4 Common Mistakes to Avoid</span>
+            <span class="sub-pill">8.5 RACE Measurement Framework</span>
+          </div>
+        </div>
+      </div>
+      <div class="data-source">
+        <div class="ds-dot" style="background:#0068FF;"></div>
+        Data source: ZBS expertise + Synthesized research findings
+      </div>
+    </div>
+
+    <!-- CH 9 -->
+    <div class="chapter ch-9">
+      <div class="chapter-header">
+        <div class="chapter-num-col">
+          <span class="chapter-num-label">Part</span>
+          <span class="chapter-num">09</span>
+        </div>
+        <div class="chapter-divider-v"></div>
+        <div class="chapter-main">
+          <div class="chapter-meta">
+            <span class="priority-optional"><span class="priority-dot dot-opt"></span>Optional</span>
+            <span class="chapter-badge badge-new">Forward-Looking</span>
+            <span class="page-count">4–5 pages → <span style="color:#D97706">rút còn 2–3</span></span>
+          </div>
+          <div class="chapter-title">Forward Outlook — 2026–2027</div>
+          <div class="chapter-desc">Kết thúc White Paper bằng tầm nhìn phía trước: trends công nghệ, thay đổi hành vi consumer, và định hướng phát triển của ZBS. Là lý do để doanh nghiệp quay lại đọc phiên bản update năm sau.</div>
+          <div class="priority-note pn-opt">Tạo cảm giác forward-thinking và nâng tầm báo cáo, nhưng không phải lý do chính để business đọc hoặc download. Có thể rút gọn xuống 2–3 trang và merge vào phần cuối của Part 08 như một "closing vision" thay vì chapter riêng — tiết kiệm 2–3 trang và giảm độ phức tạp sản xuất. Nếu giữ độc lập, focus vào các xu hướng có thể thấy rõ trong 12–18 tháng tới, không dự báo quá xa.</div>
+          <div class="chapter-subs">
+            <span class="sub-pill">9.1 Key Trends Shaping Messaging</span>
+            <span class="sub-pill">9.2 Consumer Behavior Predictions</span>
+            <span class="sub-pill">9.3 Technology Outlook (AI, RCS, Super App)</span>
+            <span class="sub-pill">9.4 ZBS Vision & Direction</span>
+          </div>
+        </div>
+      </div>
+      <div class="data-source">
+        <div class="ds-dot" style="background:#37DEE7;"></div>
+        Data source: Industry trend reports + ZBS Product roadmap + Expert interviews
+      </div>
+    </div>
+
+    <!-- APPENDIX -->
+    <div class="chapter ch-a">
+      <div class="chapter-header">
+        <div class="chapter-num-col" style="background:#F0F3FA;">
+          <span class="chapter-num-label" style="color:#6B7A99;">App</span>
+          <span class="chapter-num" style="color:#6B7A99; font-size:18px;">endix</span>
+        </div>
+        <div class="chapter-divider-v" style="background:var(--border);"></div>
+        <div class="chapter-main">
+          <div class="chapter-meta">
+            <span class="chapter-badge badge-existing">Supporting Material</span>
+            <span class="page-count"><span>6–8</span> pages</span>
+          </div>
+          <div class="chapter-title">Appendix</div>
+          <div class="appendix-grid" style="margin-top: 12px;">
+            <div class="appendix-item">
+              <div class="appendix-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+              </div>
+              <div>
+                <div class="appendix-label">A. Research Methodology</div>
+                <div class="appendix-sub">Approach, sample design, quality</div>
+              </div>
+            </div>
+            <div class="appendix-item">
+              <div class="appendix-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              </div>
+              <div>
+                <div class="appendix-label">B. Glossary</div>
+                <div class="appendix-sub">ZNS, OA, ZBS, NPS definitions</div>
+              </div>
+            </div>
+            <div class="appendix-item">
+              <div class="appendix-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+              </div>
+              <div>
+                <div class="appendix-label">C. Full Data Tables</div>
+                <div class="appendix-sub">Raw cross-tabulations</div>
+              </div>
+            </div>
+            <div class="appendix-item">
+              <div class="appendix-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101"/><path d="M10.172 13.828a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+              </div>
+              <div>
+                <div class="appendix-label">D. References</div>
+                <div class="appendix-sub">AAP, Intage, external sources</div>
+              </div>
+            </div>
+            <div class="appendix-item">
+              <div class="appendix-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              </div>
+              <div>
+                <div class="appendix-label">E. About ZBS</div>
+                <div class="appendix-sub">Products & contact</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /chapters -->
+
+  <!-- PRIORITY SUMMARY BAR -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;margin-bottom:8px;">
+    <div style="background:#FEF2F2;border:1px solid rgba(220,38,38,0.2);border-radius:14px;padding:16px 18px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span style="width:10px;height:10px;border-radius:50%;background:#DC2626;flex-shrink:0;"></span>
+        <span style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B91C1C;">Must Have — 6 Chapters</span>
+      </div>
+      <div style="font-size:12px;color:#7F1D1D;line-height:1.5;">Part 01, 02, 03, 04, 05, 08<br>Tổng: <strong>~50–57 trang</strong><br>Không có → không xuất bản</div>
+    </div>
+    <div style="background:#FFFBEB;border:1px solid rgba(245,158,11,0.25);border-radius:14px;padding:16px 18px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span style="width:10px;height:10px;border-radius:50%;background:#D97706;flex-shrink:0;"></span>
+        <span style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#92400E;">Strongly Recommended — 1 Chapter</span>
+      </div>
+      <div style="font-size:12px;color:#78350F;line-height:1.5;">Part 07 (rút xuống 4 ngành V1)<br>Tổng: <strong>~6–8 trang</strong><br>Tăng giá trị thực tiễn đáng kể</div>
+    </div>
+    <div style="background:#F9FAFB;border:1px solid rgba(107,122,153,0.2);border-radius:14px;padding:16px 18px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span style="width:10px;height:10px;border-radius:50%;background:#9CA3AF;flex-shrink:0;"></span>
+        <span style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4B5563;">Optional — 2 Chapters</span>
+      </div>
+      <div style="font-size:12px;color:#374151;line-height:1.5;">Part 06 + 09 (merge hoặc rút gọn)<br>Tổng: <strong>~5–7 trang nếu giữ</strong><br>Có thể lồng ghép vào Part 08</div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:11px;color:var(--text-muted);margin-bottom:32px;padding:8px;">
+    V1 Lean estimate: <strong>~56–65 trang</strong> (Must Have + Recommended, Optional merged) &nbsp;|&nbsp; Full version: <strong>~70–80 trang</strong>
+  </div>
+
+  <!-- RESEARCH CALLOUT -->
+  <div class="callout">
+    <div class="callout-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      Research Commission Plan
+    </div>
+    <h3>3 Research Modules cần commission từ đơn vị bên ngoài</h3>
+    <p>Đây là dữ liệu "exclusive" tạo ra sự khác biệt so với 3 báo cáo trước — không thể tự có từ internal data. Cần finalize đơn vị nghiên cứu trước tháng 6/2025.</p>
+    <div class="callout-modules">
+      <div class="callout-module">
+        <div class="callout-module-num">Module 1 — Priority ★</div>
+        <div class="callout-module-title">B2B Quantitative Survey</div>
+        <div class="callout-module-desc">N=300–500 Marketing/CRM Managers. ROI benchmarks, adoption patterns, pain points. Bao gồm 10–15 in-depth interviews Enterprise.</div>
+      </div>
+      <div class="callout-module">
+        <div class="callout-module-num">Module 2 — Priority ★</div>
+        <div class="callout-module-title">Market Landscape Quantification</div>
+        <div class="callout-module-desc">Market size 2022–2026 + forecast. Competitive intelligence, platform market share. Vietnam vs. SEA regional benchmarks.</div>
+      </div>
+      <div class="callout-module">
+        <div class="callout-module-num">Module 3 — Optional</div>
+        <div class="callout-module-title">Consumer Deep-Dive (Optional)</div>
+        <div class="callout-module-desc">Bổ sung nếu cần mở rộng Tier-2 cities hoặc thêm AI messaging angle. Có thể tận dụng lại AAP Q4/2025.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section-label" style="margin-top: 40px;">
+    <span class="section-label-text">Proposed Timeline</span>
+    <div class="section-label-line"></div>
+  </div>
+
+  <div class="timeline-row">
+    <div class="timeline-header">
+      <div class="timeline-dot"></div>
+      <span class="timeline-header-text">Production Roadmap — May 2025 → Q4/2025 Launch</span>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-step-period">May – Jun 2025</div>
+      <div class="timeline-step-title">Planning & Commissioning</div>
+      <ul>
+        <li>Finalize content framework</li>
+        <li>RFP gửi 3–4 research firms</li>
+        <li>Chọn vendor, ký hợp đồng</li>
+        <li>Kick-off brief internal teams</li>
+      </ul>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-step-period">Jun – Aug 2025</div>
+      <div class="timeline-step-title">Fieldwork & Data Collection</div>
+      <ul>
+        <li>B2B survey fieldwork (6–8 tuần)</li>
+        <li>In-depth interviews (Enterprise)</li>
+        <li>Thu thập case studies từ clients</li>
+        <li>Internal ZBS platform data pull</li>
+      </ul>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-step-period">Aug – Sep 2025</div>
+      <div class="timeline-step-title">Writing & Review</div>
+      <ul>
+        <li>Phân tích data + viết insights</li>
+        <li>Draft White Paper v1</li>
+        <li>Internal review (ZBS, Product, Legal)</li>
+        <li>Design & layout</li>
+      </ul>
+    </div>
+    <div class="timeline-step">
+      <div class="timeline-step-period">Oct – Nov 2025</div>
+      <div class="timeline-step-title">Launch & Distribution</div>
+      <ul>
+        <li>Gated download page live</li>
+        <li>PR & media outreach</li>
+        <li>Webinar launch event</li>
+        <li>Social media series</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">
+    <div class="footer-logo">
+      <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M20.01 15.38c-2.42.35-4.32 1.77-4.32 3.62 0 2 2.05 3.62 4.58 3.62 2.25 0 4.1-1.28 4.1-3.15 0-1.22-.79-2.33-2.04-2.95.43-.41.69-.96.69-1.55 0-1.22-1.09-2.21-2.43-2.21-1.34 0-2.43.99-2.43 2.21 0 .5.17.96.46 1.32-.46.08-.76.41-.76.81 0 .42.33.76.75.76.39 0 .7-.3.75-.68.04.01.09.01.14.01 1.34 0 2.43-.99 2.43-2.21 0-.23-.04-.45-.1-.66.19-.08.32-.26.32-.47a.5.5 0 00-.5-.5.5.5 0 00-.5.5c0 .21.13.39.32.47-.06.21-.1.43-.1.66 0 1.22 1.09 2.21 2.43 2.21.05 0 .1 0 .14-.01.05.38.36.68.75.68.42 0 .75-.34.75-.76 0-.4-.3-.73-.76-.81.29-.36.46-.82.46-1.32 0-1.22-1.09-2.21-2.43-2.21z"/></svg>
+    </div>
+    <div>
+      <div class="footer-text">Zalo Business Solutions</div>
+    </div>
+  </div>
+  <div class="footer-meta">ZBS White Paper — Content Framework v1.0 · May 2025 · For Internal Review</div>
+</footer>
+
+</body>
+</html>
